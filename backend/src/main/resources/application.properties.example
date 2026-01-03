@@ -1,0 +1,31 @@
+# Server Configuration
+server.port=8080
+
+# DART API Configuration
+# 환경 변수 DART_API_KEY로 오버라이드 가능
+# OpenDART API 키 발급: https://opendart.fss.or.kr/uss/umt/EidDoLoginPopup.do
+dart.api.key=${DART_API_KEY:여기에_발급받은_DART_API_키를_입력하세요}
+dart.api.base-url=${DART_API_BASE_URL:https://opendart.fss.or.kr/api}
+
+# Gemini API Configuration
+# 환경 변수 GEMINI_API_KEY로 오버라이드 가능
+# Google AI Studio (https://aistudio.google.com/app/apikey)에서 API 키 발급받아 설정하세요
+gemini.api.key=${GEMINI_API_KEY:여기에_발급받은_Gemini_API_키를_입력하세요}
+
+# CORS Configuration
+# 환경 변수 CORS_ALLOWED_ORIGINS로 오버라이드 가능
+cors.allowed-origins=${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,http://localhost:8081}
+
+# Logging
+logging.level.com.financial=DEBUG
+logging.level.org.springframework.web=INFO
+
+# File Upload
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+
+# Encoding
+spring.http.encoding.charset=UTF-8
+spring.http.encoding.enabled=true
+spring.http.encoding.force=true
+
