@@ -1,130 +1,42 @@
-# OpenDART API 프로젝트
+# 📊 재무제표 시각화 애플리케이션
 
-OpenDART API를 사용하여 전자공시 정보를 조회하는 프로젝트입니다.
+OpenDART API를 활용한 기업 재무정보 조회 및 시각화 웹 애플리케이션입니다.
 
-## 📋 준비물
+## ✨ 주요 기능
 
-1. **OpenDART API 인증키 발급**
-   - [OpenDART 사이트](https://opendart.fss.or.kr/) 접속
-   - 회원가입 후 로그인
-   - 인증키 발급 신청 (무료)
-   - 발급된 API 키 복사
+- 🔍 **회사 검색**: 회사명으로 기업 정보 검색
+- 📊 **재무제표 조회**: 재무상태표, 손익계산서 데이터 조회
+- 📈 **시각화**: 차트와 테이블로 재무 데이터 시각화
+- 🤖 **AI 설명**: Gemini AI를 활용한 재무제표 쉬운 설명
 
-## 🚀 설치 방법
+## 🛠️ 기술 스택
 
-### 1단계: 가상환경 생성 (선택사항)
+### 백엔드
+- Java 17
+- Spring Boot 3.2.1
+- Maven
 
-```bash
-python -m venv venv
-```
+### 프론트엔드
+- Vue.js 3
+- Vite
+- Chart.js
+- Axios
 
-### 2단계: 가상환경 활성화
+## 🚀 빠른 시작
 
-**Windows:**
-```bash
-venv\Scripts\activate
-```
+자세한 설치 및 실행 방법은 [README_UPDATED.md](README_UPDATED.md)를 참고하세요.
 
-**Mac/Linux:**
-```bash
-source venv/bin/activate
-```
+## 📚 문서
 
-### 3단계: 필요한 패키지 설치
+- [README_UPDATED.md](README_UPDATED.md) - 상세 설치 및 사용 가이드
+- [DEPLOYMENT.md](DEPLOYMENT.md) - 배포 가이드
+- [FRONTEND_SETUP.md](FRONTEND_SETUP.md) - 프론트엔드 설정 가이드
 
-```bash
-pip install -r requirements.txt
-```
-
-## 🔑 환경변수 설정
-
-### 중요! .env 파일 생성하기
-
-프로젝트 루트 폴더에 `.env` 파일을 직접 만들어주세요:
-
-**1. 메모장이나 텍스트 에디터로 새 파일 생성**
-
-**2. 다음 내용 입력:**
-
-```
-DART_API_KEY=여기에_발급받은_API_키를_입력하세요
-```
-
-**3. 파일명을 `.env`로 저장**
-   - 확장자 없이 `.env`만 입력
-   - "모든 파일(*.*)" 형식으로 저장
-
-**예시:**
-```
-DART_API_KEY=abcd1234efgh5678ijkl9012mnop3456qrst7890
-```
-
-⚠️ **주의사항:**
-- API 키는 절대 Git에 올리지 마세요!
-- `.gitignore`에 `.env`가 포함되어 있는지 확인하세요
-- API 키는 외부에 노출되지 않도록 관리하세요
-
-## 💻 사용 방법
-
-### 기본 사용
-
-```bash
-python dart_example.py
-```
-
-### 코드에서 사용
-
-```python
-from config import DART_API_KEY
-import requests
-
-# API 요청 예제
-url = "https://opendart.fss.or.kr/api/list.json"
-params = {
-    'crtfc_key': DART_API_KEY,
-    'bgn_de': '20240101',
-    'end_de': '20241231'
-}
-
-response = requests.get(url, params=params)
-data = response.json()
-```
-
-## 📁 프로젝트 구조
-
-```
-cursorYang/
-│
-├── .env                    # API 키 저장 (직접 생성 필요!)
-├── .env.example            # .env 파일 예제
-├── .gitignore             # Git 제외 파일 목록
-├── config.py              # 환경변수 로드
-├── dart_example.py        # 사용 예제
-├── requirements.txt       # 필요한 패키지 목록
-└── README.md              # 이 파일
-```
-
-## 🔗 유용한 링크
+## 🔗 관련 링크
 
 - [OpenDART 공식 사이트](https://opendart.fss.or.kr/)
 - [OpenDART API 가이드](https://opendart.fss.or.kr/guide/main.do)
-- [DART API 명세서](https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019001)
-
-## 📞 문제 해결
-
-### API 키가 없다는 에러가 나요
-- `.env` 파일이 프로젝트 루트에 있는지 확인
-- `.env` 파일 안에 `DART_API_KEY=실제키` 형식으로 작성했는지 확인
-
-### 공시 조회가 안 돼요
-- API 키가 정확한지 확인
-- 인터넷 연결 확인
-- OpenDART 사이트가 정상 작동하는지 확인
 
 ## 📝 라이선스
 
 MIT License
-
-
-
-
